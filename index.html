@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Thi HTMT &amp; NNLT – Hệ Thống Máy Tính &amp; Lập Trình C</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Mobile Header -->
+    <header class="mobile-header">
+      <button id="mobileMenuBtn" class="icon-btn" aria-label="Mở menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <a href="#/home" class="mobile-brand">HTMT &amp; NNLT</a>
+      <button id="themeToggleMobile" class="icon-btn" aria-label="Đổi giao diện Sáng/Tối" title="Đổi giao diện Sáng/Tối">
+        <span class="theme-icon">🌙</span>
+      </button>
+    </header>
+
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <a href="#/home" class="brand">
+          <div class="brand-logo">C</div>
+          <div class="brand-text">
+            <span class="brand-title">HTMT &amp; NNLT</span>
+            <span class="brand-sub">Cổng ôn thi Bách Khoa</span>
+          </div>
+        </a>
+        <button id="themeToggle" class="icon-btn" aria-label="Đổi giao diện Sáng/Tối" title="Đổi giao diện Sáng/Tối">
+          <span class="theme-icon">🌙</span>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-label">ĐIỀU HƯỚNG CHÍNH</div>
+          <a href="#/home" class="nav-item" data-route="home">
+            <span class="nav-ico">🏠</span>
+            <span>Tổng quan &amp; Tiến độ</span>
+          </a>
+          <a href="#/chapters" class="nav-item" data-route="chapters">
+            <span class="nav-ico">📘</span>
+            <span>Kiến thức theo Chương</span>
+            <span id="navChapterBadge" class="nav-badge">0/20</span>
+          </a>
+          <a href="#/exams" class="nav-item" data-route="exams">
+            <span class="nav-ico">📝</span>
+            <span>Đề thi các năm</span>
+            <span id="navExamBadge" class="nav-badge">6 đề</span>
+          </a>
+          <a href="#/csp" class="nav-item" data-route="csp">
+            <span class="nav-ico">🎯</span>
+            <span>Ôn File Kiểm Tra (CSP)</span>
+            <span id="navCspBadge" class="nav-badge">150 câu</span>
+          </a>
+          <a href="#/reference" class="nav-item" data-route="reference">
+            <span class="nav-ico">📋</span>
+            <span>Phụ lục Tra cứu nhanh</span>
+          </a>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-label">CÁC ĐỀ THI THEO NĂM</div>
+          <div id="sidebarExamList" class="nav-sublist"></div>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="overall-mini">
+          <div class="overall-mini-row">
+            <span>Tiến độ ôn tập</span>
+            <strong id="sidebarProgressPct">0%</strong>
+          </div>
+          <div class="progress-bar small">
+            <div id="sidebarProgressBar" class="progress-fill" style="width:0%"></div>
+          </div>
+        </div>
+        <button id="resetProgressBtn" class="btn-ghost-danger" title="Xóa toàn bộ tiến độ học đã lưu">
+          ↺ Đặt lại tiến độ
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Viewport -->
+    <main id="mainContent" class="main-content" tabindex="-1">
+      <div class="loading-screen">
+        <div class="spinner"></div>
+        <p>Đang tải kho dữ liệu ôn thi HTMT &amp; NNLT...</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
+    <button id="lightboxClose" class="lightbox-close" aria-label="Đóng ảnh">&times;</button>
+    <img id="lightboxImg" src="" alt="Hình phóng to" />
+    <div id="lightboxCaption" class="lightbox-caption"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Study Data Bundles (script tags work offline over file:// and HTTP) -->
+  <script src="data/chapters_part1.js"></script>
+  <script src="data/chapters_part2.js"></script>
+  <script src="data/exams_part1.js"></script>
+  <script src="data/exams_part2.js"></script>
+  <script src="data/csp_part1.js"></script>
+  <script src="data/csp_part2.js"></script>
+
+  <!-- Main App Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
